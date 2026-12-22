@@ -28,11 +28,11 @@ const groups = [
 
 export function TechStack() {
   return <section className="tech-stack" id="tech-stack" aria-labelledby="tech-title">
-    <div className="section-head"><div><div className="section-kicker"><span>04</span> MY TOOLKIT</div><h2 id="tech-title">My tech stack<span>.</span></h2></div></div>
+    <div className="section-head"><div><div className="section-kicker"><span>05</span> MY TOOLKIT</div><h2 id="tech-title">My tech stack<span>.</span></h2></div></div>
     <div className="tech-groups">{groups.map((group, index) => <div className="tech-group" key={group.name}>
       <div className="tech-group-head"><h3>{group.name}</h3><span aria-hidden="true">0{index + 1}</span></div>
       <ul className="tech-grid">{group.items.map(([name, icon, href]) => <li key={name}>
-        <a className="tech-item" href={href} target="_blank" rel="noopener noreferrer">
+        <a className="tech-item" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in new tab)`}>
           <span className="tech-icon"><img src={'/tech-icons/' + icon} alt="" width="40" height="40" loading="eager" decoding="async"/></span><span>{name}</span>
         </a>
       </li>)}</ul>

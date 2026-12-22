@@ -2,7 +2,7 @@
 
 /* Word twists: a small hint on hover. Decorative only. */
 .ee-twist{position:relative;display:inline-block;cursor:help;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--coral,#ea735f)}
-.ee-twist::after{content:attr(data-hint);position:absolute;z-index:30;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);width:max-content;max-width:220px;padding:5px 9px;border:2px solid var(--line,#191919);border-radius:8px;background:var(--ink,#191919);color:var(--bg,#f4f0e5);font:700 10px/1.4 var(--terminal-mono,ui-monospace,monospace);letter-spacing:.02em;text-align:center;text-transform:none;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s ease}
+.ee-twist::after{content:attr(data-hint);position:absolute;z-index:30;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);width:max-content;max-width:min(220px,calc(100vw - 32px));padding:5px 9px;border:2px solid var(--line,#191919);border-radius:8px;background:var(--ink,#191919);color:var(--bg,#f4f0e5);font:700 10px/1.4 var(--terminal-mono,ui-monospace,monospace);letter-spacing:.02em;text-align:center;text-transform:none;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s ease}
 .ee-twist:hover::after,.ee-twist:focus-within::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* Clicking the logo dot spins it. */

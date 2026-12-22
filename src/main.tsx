@@ -1,6 +1,6 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { ArrowDown, ArrowUpRight, Github, MessageCircle, Code2 } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Code2, Github, Menu, MessageCircle, X } from 'lucide-react'
 import { injectSpeedInsights } from '@vercel/speed-insights'
 import { inject } from '@vercel/analytics'
 import BrutalistDeckLoader from '@/components/ui/brutalist-deck-loader'
@@ -24,8 +24,10 @@ import './theme.css'
 import './sections.css'
 import './easter-eggs.css'
 
-injectSpeedInsights()
-inject()
+if (__VERCEL_BUILD__) {
+  injectSpeedInsights()
+  inject()
+}
 initTheme()
 
 const columns = [
@@ -46,19 +48,44 @@ const columns = [
       { label: 'LinkedIn', href: 'https://linkedin.com/in/sarang-batra' },
       { label: 'Instagram', href: 'https://instagram.com/sarangde.v' },
       { label: 'X', href: 'https://x.com/sarangcmd' },
-      { label: 'Reddit', href: 'https://reddit.com/u/sar_razor' },
+      { label: 'Reddit', href: 'https://www.reddit.com/user/sar_razor/' },
       { label: 'Linktree', href: 'https://linktr.ee/sarangbatra' },
       { label: 'Email', href: 'mailto:sarang.cmd@gmail.com' },
     ],
   },
 ]
 
+const INTRO_KEY = 'sarang-intro-seen'
+
 function App() {
-  const [loading, setLoading] = useState(true)
-  const done = useCallback(() => setLoading(false), [])
+  const [loading, setLoading] = useState(() => {
+    try {
+      return window.sessionStorage.getItem(INTRO_KEY) !== '1'
+    } catch {
+      return true
+    }
+  })
+  const [menuOpen, setMenuOpen] = useState(false)
+  const done = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      // Storage can be blocked. The intro still closes for this visit.
+    }
+    setLoading(false)
+  }, [])
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
   return <>
     {loading && <BrutalistDeckLoader onComplete={done} />}
-    <div inert={loading}>
+    <div id="app-shell" inert={loading}>
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="header" id="top">
         <div className="shell header-inner">
@@ -70,13 +97,32 @@ function App() {
             <a className="header-link" href="#connect">Connect</a>
             <ThemeToggle />
             <a className="header-contact" href="mailto:sarang.cmd@gmail.com">Say hello <ArrowUpRight size={15} aria-hidden="true" /></a>
+            <button
+              type="button"
+              className="menu-toggle"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              onClick={() => setMenuOpen(open => !open)}
+            >
+              {menuOpen ? <X size={19} aria-hidden="true" /> : <Menu size={19} aria-hidden="true" />}
+            </button>
+          </nav>
+        </div>
+        <div className="shell">
+          <nav id="mobile-nav" className="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}>
+            <a href="#about" onClick={closeMenu}>About</a>
+            <a href="#research" onClick={closeMenu}>Research</a>
+            <a href="#projects" onClick={closeMenu}>Projects</a>
+            <a href="#connect" onClick={closeMenu}>Connect</a>
+            <a href="mailto:sarang.cmd@gmail.com" onClick={closeMenu}>Say hello</a>
           </nav>
         </div>
       </header>
       <main id="main" className="shell">
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="status-square" /> PERSONAL SITE / IN PROGRESS <span className="eyebrow-number">01</span></div>
+            <div className="eyebrow"><span className="status-square" /> PERSONAL SITE / IN PROGRESS <span className="eyebrow-number">00</span></div>
             <h1 id="hero-title">Hi, I’m<br /><span className="name-underline">Sarang.</span></h1>
             <p className="hero-description">IB DP Year 1 student in <Twist hint="home base">Dresden</Twist>. I build AI tools, study deep learning and stay <Twist hint="rockets, orbits, space visuals">curious about aerospace</Twist>.</p>
             <div className="hero-actions">
@@ -132,7 +178,7 @@ function App() {
             <div>
               <div className="mini-label">HAVE A QUESTION?</div>
               <h2 id="ask-title">Ask me anything.</h2>
-              <p>Projects, ideas, or something else. My GitHub issues are open.</p>
+              <p>Projects, ideas or something else. My GitHub issues are open.</p>
             </div>
             <a href="https://github.com/sarang-cmd/sarang-cmd/issues" className="button button-dark"><MessageCircle size={18} aria-hidden="true" /> Ask a question <ArrowUpRight size={16} aria-hidden="true" /></a>
           </section>

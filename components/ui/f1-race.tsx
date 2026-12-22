@@ -38,6 +38,7 @@ export function F1Race({ onClose }: { onClose: () => void }) {
   const [lit, setLit] = useState(0)
   const [phase, setPhase] = useState<Phase>('lights')
   const closeRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
 
@@ -53,15 +54,39 @@ export function F1Race({ onClose }: { onClose: () => void }) {
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     closeRef.current?.focus()
+    const shell = document.getElementById('app-shell')
+    const shellWasInert = shell?.hasAttribute('inert') ?? false
+    if (shell) shell.setAttribute('inert', '')
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault()
         onCloseRef.current()
+        return
+      }
+      if (event.key === 'Tab') {
+        const panel = panelRef.current
+        if (!panel) return
+        const focusable = Array.from(panel.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')).filter(element => !element.hasAttribute('disabled'))
+        if (focusable.length === 0) {
+          event.preventDefault()
+          return
+        }
+        const first = focusable[0]
+        const last = focusable[focusable.length - 1]
+        const active = document.activeElement
+        if (event.shiftKey && (active === first || !panel.contains(active))) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && (active === last || !panel.contains(active))) {
+          event.preventDefault()
+          first.focus()
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown)
     return () => {
       window.removeEventListener('keydown', onKeyDown)
+      if (shell && !shellWasInert) shell.removeAttribute('inert')
       document.body.style.overflow = previousOverflow
       if (previousFocus && document.contains(previousFocus)) previousFocus.focus()
     }
@@ -82,20 +107,20 @@ export function F1Race({ onClose }: { onClose: () => void }) {
   }, [reduced])
 
   const status = phase === 'finish'
-    ? 'P1 — Chequered flag. Lights out and away you go.'
+    ? 'P1. Chequered flag. Lights out and away you go.'
     : phase === 'race'
       ? 'Lights out!'
       : lit === 3 ? 'Waiting for the lights...' : 'Formation lap...'
 
   return <div className="f1-backdrop" onClick={() => onCloseRef.current()}>
-    <div className="f1-panel" role="dialog" aria-modal="true" aria-label="Pixel F1 race" onClick={event => event.stopPropagation()}>
+    <div ref={panelRef} className="f1-panel" role="dialog" aria-modal="true" aria-label="Pixel F1 race" onClick={event => event.stopPropagation()}>
       <div className="f1-head">
         <span>SARANG GP <span aria-hidden="true">/ 07</span></span>
         <button ref={closeRef} type="button" className="f1-close" onClick={() => onCloseRef.current()} aria-label="Close race">×</button>
       </div>
       {reduced
         ? <div className="f1-stage" data-phase="finish">
-            <p className="f1-result" role="status">Lights out — P1. You win.</p>
+            <p className="f1-result" role="status">Lights out. P1. You win.</p>
             <p className="f1-sub">Pixel F1 race, shown without motion.</p>
           </div>
         : <div className="f1-stage" data-phase={phase}>

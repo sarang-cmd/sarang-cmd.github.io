@@ -33,7 +33,7 @@ export function TechStack() {
       <div className="tech-group-head"><h3>{group.name}</h3><span aria-hidden="true">0{index + 1}</span></div>
       <ul className="tech-grid">{group.items.map(([name, icon, href]) => <li key={name}>
         <a className="tech-item" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${name} (opens in new tab)`}>
-          <span className="tech-icon"><img src={'/tech-icons/' + icon} alt="" width="40" height="40" loading="eager" decoding="async"/></span><span>{name}</span>
+          <span className="tech-icon"><img src={`${import.meta.env.BASE_URL}tech-icons/${icon}`} alt="" width="40" height="40" loading="lazy" decoding="async"/></span><span>{name}</span>
         </a>
       </li>)}</ul>
     </div>)}</div>

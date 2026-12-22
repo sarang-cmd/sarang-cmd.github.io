@@ -50,14 +50,6 @@
   }
 }
 
-@media (max-width: 650px) {
-  .theme-toggle {
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle {
     transition: none;

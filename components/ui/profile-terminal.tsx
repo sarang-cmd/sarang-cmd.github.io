@@ -131,10 +131,10 @@ export function ProfileTerminal({ enabled = true }: { enabled?: boolean }) {
       <p className="terminal-description">Illustrative commands. Nothing runs on your device.</p>
       <div role="log" aria-live="polite" aria-relevant="additions text">
         <div className="agent-request"><span className="agent-badge">AGENT</span><span>May I run a command to introduce Sarang?</span></div>
-        <div className="terminal-line terminal-line-command"><span className="prompt">sarang@website:~$ </span>npm run introduce {introEntered && <span className="terminal-enter" aria-label="entered">↵</span>}</div>
+        <div className="terminal-line terminal-line-command"><span className="prompt">sarang@website:~$ </span>npm run introduce {introEntered && <><span className="terminal-enter" aria-hidden="true">↵</span><span className="sr-only"> entered</span></>}</div>
         {introduction.slice(0, introCount).map(renderOutput)}
         {introDenied && <div className="terminal-line terminal-denied">! Permission denied. Introduction skipped.</div>}
-        {showExplore && <><div className="agent-request agent-request-next"><span className="agent-badge">AGENT</span><span>May I run one more command to show you what’s next?</span></div><div className="terminal-line terminal-line-command"><span className="prompt">sarang@website:~$ </span>npm run explore {exploreEntered && <span className="terminal-enter" aria-label="entered">↵</span>}</div></>}
+        {showExplore && <><div className="agent-request agent-request-next"><span className="agent-badge">AGENT</span><span>May I run one more command to show you what’s next?</span></div><div className="terminal-line terminal-line-command"><span className="prompt">sarang@website:~$ </span>npm run explore {exploreEntered && <><span className="terminal-enter" aria-hidden="true">↵</span><span className="sr-only"> entered</span></>}</div></>}
         {exploration.slice(0, exploreCount).map(renderOutput)}
         {exploreDenied && <div className="terminal-line terminal-denied">! Permission denied. Command skipped.</div>}
         {commandLog.slice(-4).map(entry => <div key={entry.id}>
@@ -143,15 +143,15 @@ export function ProfileTerminal({ enabled = true }: { enabled?: boolean }) {
         </div>)}
       </div>
       {running && <div className="terminal-loading" role="status" aria-label="Preparing the next line"><span>{inView && pageVisible && <SquareSnake size={22}/>}</span><span>Preparing the next line</span></div>}
-      {ready && !alwaysAllow && <div className="terminal-action" aria-label="Command permission">
+      {ready && !alwaysAllow && <div className="terminal-action" role="group" aria-label="Command permission">
         <button type="button" onClick={() => { setAlwaysAllow(true); setShowOther(false); run() }} disabled={!enabled} className="terminal-run">Always allow</button>
         <button type="button" onClick={() => { setShowOther(false); run() }} disabled={!enabled} className="terminal-run terminal-once">Allow only this time <span aria-hidden="true">↵</span></button>
         <button type="button" onClick={deny} disabled={!enabled} className="terminal-run terminal-deny">Deny</button>
-        <button type="button" onClick={() => { setShowOther(!showOther); setOtherSent(false) }} disabled={!enabled} className="terminal-run terminal-other" aria-expanded={showOther}>Other</button>
+        <button type="button" onClick={() => { setShowOther(!showOther); setOtherSent(false) }} disabled={!enabled} className="terminal-run terminal-other" aria-expanded={showOther} aria-controls="terminal-other-form">Other</button>
         <span className="terminal-hint">Enter allows once</span>
       </div>}
       {ready && alwaysAllow && <div className="terminal-loading" role="status">Always allowed for this visit. Continuing shortly.</div>}
-      {ready && showOther && !alwaysAllow && <form className="terminal-other-form" onSubmit={event => { event.preventDefault(); if (other.trim()) setOtherSent(true) }}>
+      {ready && showOther && !alwaysAllow && <form id="terminal-other-form" className="terminal-other-form" onSubmit={event => { event.preventDefault(); if (other.trim()) setOtherSent(true) }}>
         <label htmlFor="terminal-other">Your request</label><div><input id="terminal-other" value={other} onChange={event => { setOther(event.target.value); setOtherSent(false) }} placeholder="Type another request" maxLength={140}/><button type="submit">Send</button></div>
         {otherSent && <p role="status">Custom requests can’t be processed here. Choose a permission above, or <a href="#projects">explore projects</a>.</p>}
       </form>}

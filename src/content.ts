@@ -43,9 +43,9 @@ export const projects: Project[] = [
     title: 'ByTune',
     description: 'A free, open-source Spotify alternative for Windows and macOS. Live at bytune.space.',
     year: '2026',
-    status: 'Open source',
+    status: 'Live',
     category: 'MUSIC',
-    url: 'https://github.com/rishiteja21/ByTune',
+    url: 'https://bytune.space/',
   },
   {
     number: '05',
@@ -71,7 +71,7 @@ export const projects: Project[] = [
     year: '2026',
     status: 'Live',
     category: '3D / WEB',
-    url: 'https://dresden-old-town-walk.pages.dev',
+    url: 'https://dresden-old-town-walk.pages.dev/',
   },
   {
     number: '08',
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     year: '2026',
     status: 'Live',
     category: 'DESIGN',
-    url: 'https://sarang-cmd.github.io/ui-lab',
+    url: 'https://sarang-cmd.github.io/ui-lab/',
   },
   {
     number: '11',
@@ -157,7 +157,7 @@ export const nowItems: NowItem[] = [
 
 export const interests: string[] = [
   'F1 (since 2024)',
-  'Cricket — wicketkeeper and batsman',
+  'Cricket: wicketkeeper and batsman',
   'Badminton',
   'Gym',
   'Sim racing',
@@ -204,7 +204,7 @@ export const research: Research = {
     { label: 'PDF', href: 'https://sarang-cmd.github.io/ai-2027-on-track/paper/paper.pdf', icon: 'pdf' },
     { label: 'GitHub', href: 'https://github.com/sarang-cmd/ai-2027-on-track', icon: 'github' },
   ],
-  disclosure: 'Written with AI, with Sarang as author, as disclosed in the paper.',
+  disclosure: 'Written with AI. Sarang is the author, as disclosed in the paper.',
 }
 
 export type SocialIconName = 'github' | 'linkedin' | 'instagram' | 'x' | 'reddit' | 'linktree' | 'email'
@@ -224,7 +224,7 @@ export const socials: SocialLink[] = [
   { name: 'LinkedIn', detail: 'Connect with me', href: 'https://linkedin.com/in/sarang-batra', icon: 'linkedin', accent: 'blue', external: true },
   { name: 'Instagram', detail: 'Find me here', href: 'https://instagram.com/sarangde.v', icon: 'instagram', accent: 'pink', external: true },
   { name: 'X', detail: 'Short posts as @sarangcmd', href: 'https://x.com/sarangcmd', icon: 'x', accent: 'green', external: true },
-  { name: 'Reddit', detail: 'u/sar_razor', href: 'https://reddit.com/u/sar_razor', icon: 'reddit', accent: 'yellow', external: true },
+  { name: 'Reddit', detail: 'u/sar_razor', href: 'https://www.reddit.com/user/sar_razor/', icon: 'reddit', accent: 'yellow', external: true },
   { name: 'Linktree', detail: 'All my links', href: 'https://linktr.ee/sarangbatra', icon: 'linktree', accent: 'blue', external: true },
   { name: 'Email', detail: 'sarang.cmd@gmail.com', href: 'mailto:sarang.cmd@gmail.com', icon: 'email', accent: 'green', external: false },
 ]

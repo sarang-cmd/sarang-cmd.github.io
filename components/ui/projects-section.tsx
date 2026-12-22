@@ -8,7 +8,7 @@ export function ProjectsSection() {
         <div className="section-kicker"><span>03</span> SELECTED PROJECTS</div>
         <h2 id="projects-title">Stuff I’m building<span>.</span></h2>
       </div>
-      <p>Tools, sites and experiments I have shipped. Every card links to a live project unless marked WIP.</p>
+      <p>Tools, sites and experiments I have shipped. Every card links to a live project or its source code unless marked WIP.</p>
     </div>
     <div className="project-grid">
       {projects.map(project => {

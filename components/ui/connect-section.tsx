@@ -22,7 +22,7 @@ export function ConnectSection() {
     </div>
     <ul className="connect-grid">
       {socials.map(social =>
-        <li key={social.name}>
+        <li key={social.name} className={`connect-item connect-item-${social.icon}`}>
           <a
             className={`connect-card connect-card-${social.accent}`}
             href={social.href}

@@ -99,17 +99,19 @@
   .research-score-value{font-size:40px}
   .research-score-note{flex-direction:row;flex-wrap:wrap;gap:2px 12px}
   .now-strip{flex-direction:column;padding:16px 18px}
-  .now-label{flex-direction:row;align-items:baseline;gap:8px;border-right:0;border-bottom:2px solid var(--line);padding:0 0 10px;margin:0 0 14px}
+  .now-label{flex-direction:row;justify-content:flex-start;align-items:baseline;gap:8px;border-right:0;border-bottom:2px solid var(--line);padding:0 0 10px;margin:0 0 14px}
   .now-label span{margin-top:0}
 }
 @media(max-width:760px){
   .connect-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .connect-card{min-height:130px;padding:14px}
   .connect-name{font-size:16px;margin-top:12px}
+  .connect-item-email{grid-column:1/-1}
+  .connect-item-email .connect-card{min-height:108px}
 }
 @media(max-width:650px){
   .research-section{padding:52px 0 58px}
-  .research-card{padding:20px;border-radius:22px}
+  .research-card{padding:20px;border-radius:22px;box-shadow:5px 5px 0 var(--shadow)}
   .research-actions .button{flex:1 1 auto}
   .about-timeline{padding:20px}
   .now-strip{padding:16px}
@@ -118,6 +120,10 @@
   .interests-strip h3{flex-basis:100%}
   .projects-section .project-card{min-height:210px}
   .projects-section .project-card h3{font-size:18px}
+}
+@media(max-width:560px){
+  .projects-section .project-grid{grid-template-columns:1fr;gap:12px}
+  .projects-section .project-card{min-height:190px}
 }
 @media(max-width:360px){
   .projects-section .project-grid{grid-template-columns:1fr}

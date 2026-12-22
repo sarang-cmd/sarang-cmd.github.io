@@ -75,7 +75,7 @@ export default function HalftoneWordmarkFooter({wordmark="sarang",label="Sarang 
         ctx.beginPath();ctx.arc(x,y,dots[j+6],0,Math.PI*2);ctx.fill()
       }
       if(grainTile&&grain>0){ctx.globalAlpha=Math.min(1,grain)*.09;ctx.globalCompositeOperation='overlay';const pattern=ctx.createPattern(grainTile,'repeat');if(pattern){ctx.fillStyle=pattern;ctx.fillRect(0,0,w,h)}ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over'}
-      return !reduced&&(moving||age<900||px>-1e4)
+      return !reduced&&(moving||age<900)
     }
     const loop=(t:number)=>{frame=0;if(visible&&draw(t))frame=requestAnimationFrame(loop)}
     const wake=()=>{if(!frame&&visible)frame=requestAnimationFrame(loop)}
@@ -86,13 +86,13 @@ export default function HalftoneWordmarkFooter({wordmark="sarang",label="Sarang 
     layout();draw(performance.now());root.addEventListener('pointermove',move);root.addEventListener('pointerleave',leave);root.addEventListener('pointerdown',down)
     const ro=new ResizeObserver(()=>{layout();draw(performance.now());wake()});ro.observe(root)
     const io=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;if(visible)wake()});io.observe(root)
-    let alive=true;document.fonts?.ready.then(()=>{if(alive){layout();wake()}})
+    let alive=true;document.fonts?.ready.then(()=>{if(alive){layout();wake()}}).catch(()=>{})
     return()=>{alive=false;cancelAnimationFrame(frame);ro.disconnect();io.disconnect();root.removeEventListener('pointermove',move);root.removeEventListener('pointerleave',leave);root.removeEventListener('pointerdown',down)}
   // key represents the values read by the canvas effect.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   },[key])
   return <footer className={'hwf-footer '+className} style={{'--hwf-bg':colors.background,'--hwf-ink':colors.ink,'--hwf-mono':monoFamily} as React.CSSProperties}>
-    <div ref={rootRef} className="hwf-root" style={{height}}><canvas ref={canvasRef} aria-hidden="true"/><span className="hwf-sr">{wordmark}</span></div>
+    <div ref={rootRef} className="hwf-root" style={{height}}><canvas ref={canvasRef} aria-hidden="true"/></div>
     <div className="hwf-details"><div className="hwf-top"><div className="hwf-brand"><strong>{label}</strong><span>{meta}</span></div>{columns.map(col=><nav className="hwf-col" key={col.title} aria-label={col.title}><h3>{col.title}</h3><ul>{col.links.map(link=><li key={link.label}><a href={link.href}>{link.label}</a></li>)}</ul></nav>)}</div>
     <div className="hwf-rule">{backToTop&&<button type="button" className="hwf-up" onClick={()=>window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}>Back to top ↑</button>}</div></div>
   </footer>

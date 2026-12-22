@@ -1,0 +1,67 @@
+/* Quiet Easter eggs. Tokens come from src/index.css. */
+
+/* Word twists: a small hint on hover. Decorative only. */
+.ee-twist{position:relative;display:inline-block;cursor:help;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:var(--coral,#ea735f)}
+.ee-twist::after{content:attr(data-hint);position:absolute;z-index:30;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);width:max-content;max-width:220px;padding:5px 9px;border:2px solid var(--line,#191919);border-radius:8px;background:var(--ink,#191919);color:var(--bg,#f4f0e5);font:700 10px/1.4 var(--terminal-mono,ui-monospace,monospace);letter-spacing:.02em;text-align:center;text-transform:none;white-space:normal;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s ease,transform .16s ease,visibility .16s ease}
+.ee-twist:hover::after,.ee-twist:focus-within::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* Clicking the logo dot spins it. */
+.logo-period{display:inline-block;transform-origin:50% 55%}
+.logo-period.is-spinning{animation:ee-logo-spin .55s cubic-bezier(.3,1.35,.5,1)}
+@keyframes ee-logo-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* Terminal command line. */
+.terminal-cmd{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--faint,#777166);font:13px/1.5 var(--terminal-mono,ui-monospace,monospace)}
+.terminal-cmd .prompt{white-space:nowrap}
+.terminal-input{flex:1 1 130px;min-width:0;min-height:40px;padding:7px 10px;border:2px solid var(--line,#191919);border-radius:9px;background:var(--surface-2,#fff);color:var(--ink,#191919);font:inherit;caret-color:var(--coral,#ea735f)}
+.terminal-input::placeholder{color:var(--faint,#777166);opacity:1}
+.terminal-input:focus-visible{outline:3px solid var(--focus,#e44f38);outline-offset:2px}
+.terminal-cmd-send{min-height:40px;padding:7px 13px;border:2px solid var(--ink-fixed,#191919);border-radius:9px;background:var(--yellow,#f3ce37);color:var(--ink-fixed,#191919);font:800 12px "Manrope Variable",sans-serif;box-shadow:2px 2px 0 var(--ink-fixed,#191919)}
+.terminal-cmd-send:hover:not(:disabled){background:var(--coral,#ea735f)}
+.terminal-cmd-send:focus-visible{outline:3px solid var(--focus,#e44f38);outline-offset:2px}
+.terminal-cmd-send:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:420px){.terminal-cmd{gap:6px}.terminal-cmd .prompt{font-size:12px}.terminal-input{flex-basis:100px;font-size:12px}}
+
+/* Hidden 07 in the footer (drawn by CSS so the footer component stays untouched). */
+.hwf-rule::before{content:"07";margin-right:auto;font-variant-numeric:tabular-nums;opacity:.52;cursor:default;user-select:none;transition:opacity .2s ease,transform .2s ease}
+.hwf-rule:hover::before{opacity:.95;transform:translateY(-1px)}
+
+/* Pixel F1 race overlay. */
+.f1-backdrop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(8,8,7,.74)}
+.f1-panel{width:min(100%,640px);overflow:hidden;background:var(--bg,#f4f0e5);color:var(--ink,#191919);border:3px solid var(--line,#191919);border-radius:26px;box-shadow:8px 8px 0 var(--shadow,#191919)}
+.f1-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;border-bottom:2px solid var(--line,#191919);font:800 11px var(--terminal-mono,ui-monospace,monospace);letter-spacing:.08em}
+.f1-close{display:grid;place-items:center;width:44px;height:44px;flex:none;border:2px solid var(--line,#191919);border-radius:13px;background:var(--surface,#fffdf7);color:var(--ink,#191919);font:800 22px/1 "Manrope Variable",sans-serif;transition:background .18s ease,color .18s ease}
+.f1-close:hover{background:var(--yellow,#f3ce37);color:var(--ink-fixed,#191919)}
+.f1-close:focus-visible{outline:3px solid var(--focus,#e44f38);outline-offset:2px}
+.f1-stage{padding:16px 16px 18px;background:var(--surface,#fffdf7)}
+.f1-lights{display:flex;justify-content:center;gap:10px;margin:2px 0 14px}
+.f1-light{width:22px;height:22px;border:2px solid var(--line,#191919);border-radius:50%;background:var(--surface-2,#fff);transition:background .12s ease,box-shadow .12s ease}
+.f1-light.is-on{background:#e4443a;box-shadow:0 0 12px rgba(234,115,95,.85)}
+.f1-stage[data-phase="race"] .f1-light.is-on,.f1-stage[data-phase="finish"] .f1-light.is-on{background:var(--surface-2,#fff);box-shadow:none}
+.f1-track{position:relative;display:flex;flex-direction:column;gap:8px;padding:14px 0;border-top:2px dashed var(--faint,#777166);border-bottom:2px dashed var(--faint,#777166);overflow:hidden}
+.f1-finish{position:absolute;top:0;bottom:0;right:9%;width:9px;background:repeating-linear-gradient(180deg,var(--line,#191919) 0 6px,transparent 6px 12px);opacity:.4}
+.f1-lane{position:relative;height:clamp(28px,6.5vw,36px);overflow:hidden}
+.f1-car-wrap{position:absolute;top:50%;left:0;display:block;width:clamp(64px,19vw,90px);transform:translate(-150%,-50%);animation:f1-race-car var(--f1-dur,4.6s) cubic-bezier(.25,.1,.4,1) var(--f1-delay,0s) forwards;animation-play-state:paused;will-change:transform}
+.f1-stage[data-phase="race"] .f1-car-wrap,.f1-stage[data-phase="finish"] .f1-car-wrap{animation-play-state:running}
+.f1-car{display:block;width:100%;height:auto;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.22))}
+@keyframes f1-race-car{from{transform:translate(-150%,-50%)}to{transform:translate(760%,-50%)}}
+.f1-result{margin:14px 0 0;font:800 12px/1.5 var(--terminal-mono,ui-monospace,monospace);letter-spacing:.02em;color:var(--ink,#191919)}
+.f1-sub{margin:8px 0 0;font:600 12px/1.5 "Manrope Variable",sans-serif;color:var(--muted,#55514a)}
+.f1-foot{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-top:2px solid var(--line,#191919);font:700 10px var(--terminal-mono,ui-monospace,monospace);letter-spacing:.04em;color:var(--faint,#777166)}
+
+@media(max-width:480px){
+  .f1-backdrop{padding:10px}
+  .f1-panel{border-radius:20px;box-shadow:5px 5px 0 var(--shadow,#191919)}
+  .f1-head{padding:8px 8px 8px 14px}
+  .f1-stage{padding:12px 12px 14px}
+  .f1-foot{padding:9px 14px;font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .ee-twist::after{transition:none}
+  .logo-period.is-spinning{animation:none}
+  .hwf-rule::before{transition:none}
+  .f1-close,.f1-light{transition:none}
+  .f1-car-wrap{animation:none;transform:translate(240%,-50%)}
+  .f1-result{transition:none}
+}

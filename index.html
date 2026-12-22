@@ -1,2 +1,102 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f4f0e5"><meta name="description" content="Sarang Batra is an aspiring CS student and agentic engineer. The personal website is under construction."><title>Sarang Batra | Under construction</title><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="preload" as="image" href="/tech-icons/arduino.svg"><link rel="preload" as="image" href="/tech-icons/bash.svg"><link rel="preload" as="image" href="/tech-icons/blender.svg"><link rel="preload" as="image" href="/tech-icons/c.svg"><link rel="preload" as="image" href="/tech-icons/claude-ai-icon.png"><link rel="preload" as="image" href="/tech-icons/claudecode-color.png"><link rel="preload" as="image" href="/tech-icons/cpp.svg"><link rel="preload" as="image" href="/tech-icons/cs.svg"><link rel="preload" as="image" href="/tech-icons/css.svg"><link rel="preload" as="image" href="/tech-icons/deepseek-logo-icon.png"><link rel="preload" as="image" href="/tech-icons/dotnet.svg"><link rel="preload" as="image" href="/tech-icons/electron.svg"><link rel="preload" as="image" href="/tech-icons/figma.svg"><link rel="preload" as="image" href="/tech-icons/firebase.svg"><link rel="preload" as="image" href="/tech-icons/gcp.svg"><link rel="preload" as="image" href="/tech-icons/git.svg"><link rel="preload" as="image" href="/tech-icons/google-ai-studio-icon_rounded.png"><link rel="preload" as="image" href="/tech-icons/google-gemini-icon.png"><link rel="preload" as="image" href="/tech-icons/html.svg"><link rel="preload" as="image" href="/tech-icons/illustrator.svg"><link rel="preload" as="image" href="/tech-icons/js.svg"><link rel="preload" as="image" href="/tech-icons/nextjs.svg"><link rel="preload" as="image" href="/tech-icons/nodejs.svg"><link rel="preload" as="image" href="/tech-icons/ollama-icon_rounded.png"><link rel="preload" as="image" href="/tech-icons/openai-icon_rounded.png"><link rel="preload" as="image" href="/tech-icons/perplexity-ai-icon.png"><link rel="preload" as="image" href="/tech-icons/photoshop.svg"><link rel="preload" as="image" href="/tech-icons/php.svg"><link rel="preload" as="image" href="/tech-icons/py.svg"><link rel="preload" as="image" href="/tech-icons/pytorch.svg"><link rel="preload" as="image" href="/tech-icons/react.svg"><link rel="preload" as="image" href="/tech-icons/tailwind.svg"><link rel="preload" as="image" href="/tech-icons/tensorflow.svg"><link rel="preload" as="image" href="/tech-icons/ts.svg"><link rel="preload" as="image" href="/tech-icons/unity.svg"><link rel="preload" as="image" href="/tech-icons/vite.svg"><link rel="preload" as="image" href="/tech-icons/vue.svg"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#131311" />
+  <title>Sarang Batra — IB DP student, AI builder and researcher</title>
+  <meta name="description" content="Sarang Batra is an IB DP Year 1 student in Dresden. He builds AI tools, learns deep learning and publishes sourced research on AI progress." />
+  <meta name="author" content="Sarang Batra" />
+  <link rel="canonical" href="https://sarang-cmd.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Sarang Batra" />
+  <meta property="og:url" content="https://sarang-cmd.github.io/" />
+  <meta property="og:title" content="Sarang Batra — IB DP student, AI builder and researcher" />
+  <meta property="og:description" content="IB DP Year 1 student in Dresden. I build AI tools, study deep learning and published a sourced audit of the AI 2027 scenario." />
+  <meta property="og:image" content="https://sarang-cmd.github.io/og-image.png" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="315" />
+  <meta property="og:image:alt" content="Sarang Batra. IB DP student in Dresden. Builder, researcher, F1 fan." />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@sarangcmd" />
+  <meta name="twitter:creator" content="@sarangcmd" />
+  <meta name="twitter:title" content="Sarang Batra — IB DP student, AI builder and researcher" />
+  <meta name="twitter:description" content="IB DP Year 1 student in Dresden. I build AI tools, study deep learning and published a sourced audit of the AI 2027 scenario." />
+  <meta name="twitter:image" content="https://sarang-cmd.github.io/og-image.png" />
+  <meta name="twitter:image:alt" content="Sarang Batra. IB DP student in Dresden. Builder, researcher, F1 fan." />
+
+  <!-- Theme is set before first paint so the wrong theme never flashes. Dark is the default. -->
+  <script>
+    (function () {
+      try {
+        var t = null;
+        try { t = localStorage.getItem('sarang-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        var root = document.documentElement;
+        root.dataset.theme = t;
+        root.style.colorScheme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', t === 'light' ? '#f4f0e5' : '#131311');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+  <style>
+    html { background: #131311; }
+    html[data-theme="light"] { background: #f4f0e5; }
+  </style>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <link rel="preload" as="image" href="/tech-icons/arduino.svg" />
+  <link rel="preload" as="image" href="/tech-icons/bash.svg" />
+  <link rel="preload" as="image" href="/tech-icons/blender.svg" />
+  <link rel="preload" as="image" href="/tech-icons/c.svg" />
+  <link rel="preload" as="image" href="/tech-icons/claude-ai-icon.png" />
+  <link rel="preload" as="image" href="/tech-icons/claudecode-color.png" />
+  <link rel="preload" as="image" href="/tech-icons/cpp.svg" />
+  <link rel="preload" as="image" href="/tech-icons/cs.svg" />
+  <link rel="preload" as="image" href="/tech-icons/css.svg" />
+  <link rel="preload" as="image" href="/tech-icons/deepseek-logo-icon.png" />
+  <link rel="preload" as="image" href="/tech-icons/dotnet.svg" />
+  <link rel="preload" as="image" href="/tech-icons/electron.svg" />
+  <link rel="preload" as="image" href="/tech-icons/figma.svg" />
+  <link rel="preload" as="image" href="/tech-icons/firebase.svg" />
+  <link rel="preload" as="image" href="/tech-icons/gcp.svg" />
+  <link rel="preload" as="image" href="/tech-icons/git.svg" />
+  <link rel="preload" as="image" href="/tech-icons/google-ai-studio-icon_rounded.png" />
+  <link rel="preload" as="image" href="/tech-icons/google-gemini-icon.png" />
+  <link rel="preload" as="image" href="/tech-icons/html.svg" />
+  <link rel="preload" as="image" href="/tech-icons/illustrator.svg" />
+  <link rel="preload" as="image" href="/tech-icons/js.svg" />
+  <link rel="preload" as="image" href="/tech-icons/nextjs.svg" />
+  <link rel="preload" as="image" href="/tech-icons/nodejs.svg" />
+  <link rel="preload" as="image" href="/tech-icons/ollama-icon_rounded.png" />
+  <link rel="preload" as="image" href="/tech-icons/openai-icon_rounded.png" />
+  <link rel="preload" as="image" href="/tech-icons/perplexity-ai-icon.png" />
+  <link rel="preload" as="image" href="/tech-icons/photoshop.svg" />
+  <link rel="preload" as="image" href="/tech-icons/php.svg" />
+  <link rel="preload" as="image" href="/tech-icons/py.svg" />
+  <link rel="preload" as="image" href="/tech-icons/pytorch.svg" />
+  <link rel="preload" as="image" href="/tech-icons/react.svg" />
+  <link rel="preload" as="image" href="/tech-icons/tailwind.svg" />
+  <link rel="preload" as="image" href="/tech-icons/tensorflow.svg" />
+  <link rel="preload" as="image" href="/tech-icons/ts.svg" />
+  <link rel="preload" as="image" href="/tech-icons/unity.svg" />
+  <link rel="preload" as="image" href="/tech-icons/vite.svg" />
+  <link rel="preload" as="image" href="/tech-icons/vue.svg" />
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>
